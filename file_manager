@@ -1,0 +1,18 @@
+import os
+
+class FileManager:
+    @staticmethod
+    def ensure_folder(folder="scripts"):
+        os.makedirs(folder, exist_ok=True)
+
+    @staticmethod
+    def validate_name(name):
+        name = os.path.basename(name)
+        if not name.endswith(".lua"):
+            name += ".lua"
+        return name
+
+    @staticmethod
+    def read(path):
+        with open(path, "r", encoding="utf-8") as file:
+            return file.read()
